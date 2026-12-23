@@ -112,8 +112,9 @@ that one task (Section 7.1). A handle type may be written only in a local
 `let` annotation and in a typed-empty literal (`@(sc():i64)`,
 `@($str:sc():i64)`); written anywhere else it is `[errors.md E4083]`
 (Section 7.1.6). A handle is not a `():T` function value, and neither
-converts to the other. *Implemented by 127.569 (parser) and 127.570
-(checker); until they land the reference compiler has no handle type
+converts to the other. The result is written as a function's is, so a
+fallible task's handle is `sc():$doc!$ioerr`. *Parsed since 127.569; typed
+by 127.570, and until then a handle type is `[errors.md E9036]`
 (Section 7.1, status note).*
 
 ### 1.4 The Unknown Type
@@ -445,11 +446,15 @@ in inner scopes.
 `spawn`, `await` and `Task` are not predefined (ADR-0017, 2026-11-28). The
 concurrency construct is spelled with the keyword `sc` (Section 7.1), so
 `spawn` is an ordinary identifier. The only exception is the withdrawal
-diagnostic: `spawn` followed by `&` or `fn` is `[errors.md E2038]`, a
-spelling that is never valid otherwise (ADR-0017 D7.2). *Implemented by
-127.569 and 127.572; until they land, the reference compiler treats `spawn`
-at the start of an expression inside an `sc` block as the retired spawn
-form.*
+diagnostic: `spawn` followed by `&` or by an identifier (`fn` of a
+closure, or the name of a `():T` value, the cases Section 7.1.10 gives a
+`fix`) is `[errors.md E2038]` (ADR-0017 D7.2). An identifier followed by an
+identifier is never valid otherwise. `spawn&x`, the bitwise and of a binding
+named `spawn`, is the one valid spelling the recogniser also takes; it is an
+open question for 127.572. *Implemented by 127.569 and 127.572: since
+127.569 `spawn` is an ordinary identifier everywhere except that, inside an
+`sc` block, those two spellings still parse as the retired spawn form (the
+`std.task` path, unchanged), and 127.572 makes them E2038.*
 
 ### 4.4 Forward Declaration
 
@@ -609,8 +614,9 @@ error union type. Its semantics are:
 ### 5.3 Match on Error Types
 
 STUB: Matching on error union variants (e.g., `mt result { $ok:v expr; $err:e expr }`)
-is planned but not yet formalized. The current type checker validates match
-exhaustiveness only for `bool` scrutinees.
+is planned but not yet formalized. The type checker validates exhaustiveness
+for `bool` scrutinees and, since 127.581, for sum scrutinees including the
+error sum bound by an `$err` arm (§8.2).
 
 ---
 
@@ -680,11 +686,15 @@ text that stood here, which no compiler has implemented since D4=B (story
 > **Implementation status (2026-11-28).** The rules below are not yet
 > implemented by the reference compiler. Each is marked with the story that
 > implements it: **127.569** (parser), **127.570** (checker), **127.571**
-> (lowering and runtime) and **127.572** (withdrawal of `std.task`). Until
-> those stories land, the shipped compiler accepts the earlier form instead
-> (an `sc{ }` block holding `spawn` of a `():T` function value, results read
-> through `std.task`), which 127.572 withdraws. The productions below move
-> into `docs/spec/grammar.ebnf` and the GBNF grammars with 127.569. The
+> (lowering and runtime) and **127.572** (withdrawal of `std.task`). The
+> parser has landed (127.569): the forms of Section 7.1.1 parse, the
+> productions are in `docs/spec/grammar.ebnf` and the GBNF grammars, and
+> `spawn` is an ordinary identifier. Until the checker lands, each task
+> expression and each handle type is `[errors.md E9036]` (not yet
+> implemented by this compiler), with no `fix`, and is never compiled.
+> Meanwhile the shipped compiler accepts the earlier form instead (an
+> `sc{ }` block holding `spawn &f`, `spawn g` or `spawn fn..` of a `():T` function
+> value, results read through `std.task`), which 127.572 withdraws. The
 > examples in this section are therefore fenced as `text`, not as compiled
 > toke.
 
@@ -695,13 +705,17 @@ One keyword spells the block, the task and the handle type:
 ```text
 ScopeStmt  = 'sc' '{' StmtList '}' ;          (* statement: opens a scope   *)
 ScTaskExpr = 'sc' CallExpr ;                  (* expression: starts a task  *)
-ScType     = 'sc' '(' ')' ':' Type ;          (* the handle's type          *)
+ScType     = 'sc' '(' ')' ':' ReturnSpec ;    (* the handle's type          *)
 ```
 
 The parser tells the block from a task by the token after `sc`: `{` opens a
 block, anything else starts a task expression. That is one token of
-lookahead, so the grammar stays backtrack-free and context-free. *Parser:
-127.569.*
+lookahead, so the grammar stays backtrack-free and context-free. In an
+expression, `sc ( )` is the handle type (in a typed-empty literal): an empty
+`()` is never an expression, so no task operand starts that way. The result
+type is written as a function's result is (`ReturnSpec`, a type with an
+optional `!` error type), so the handle of a fallible task is spelled
+`sc():$doc!$ioerr` (Section 7.1.7). *Parser: 127.569 (landed).*
 
 #### 7.1.2 The block
 
@@ -942,9 +956,24 @@ The `mt` keyword introduces a match expression. It is a reserved keyword (Sectio
 **Bool scrutinee:** Both `true` and `false` arms must be present.
 Missing either arm: `[errors.md E4010]`.
 
-STUB: Exhaustiveness checking for struct types, error union types, and
-integer ranges is not yet implemented. A future profile will formalize
-pattern coverage for all scrutinee types.
+**Sum scrutinee (127.581):** a match whose scrutinee is a value of a sum type
+must have an arm for every variant. Missing any: `[errors.md E4010]`, naming
+the missing variants, with no `fix`. The rule is the same for every sum whose
+variants the checker establishes -- declared in this module, in another user
+module, or in a std interface -- and it covers the error sum of a fallible
+call: in `mt f(..){$ok:v ..;$err:e mt e {..}}` the inner match must list every
+variant of `f`'s error sum, as must the flat form `mt f(..){$ok:v ..;$v1:m ..;..}`
+(127.231). The grammar has no wildcard arm. An `$err:e` arm that does not
+match on `e` covers the whole error side, and is how a program handles "any
+failure" without listing variants.
+
+A sum value the checker could not follow (a `mut.` copy, for instance) that
+reaches a match with a variant no arm names stops with `RT012` (runtime-abi.md
+§9); no arm is taken in its place. A well-typed program whose matches are
+judged by the rule above never reaches it.
+
+STUB: Exhaustiveness checking for record types, `$ok`/`$err` result matches
+beyond 127.249's both-sides rule, and integer ranges is not yet implemented.
 
 ---
 
@@ -1067,6 +1096,7 @@ The following error codes are referenced by this specification:
 | E4085 | 7.1.3      | Operand of an `sc` task is not a call (planned: 127.570) |
 | E5001 | 7.3        | Value escapes arena scope                   |
 | E5003 | 7.1.9      | Task inside an `{arena}` block belongs to an `sc` block outside it (planned: 127.570) |
+| E9036 | 7.1        | Construct specified but not yet implemented by this compiler: the `sc` task expression and handle type between 127.569 and 127.570 |
 
 Codes marked *planned* are specified here before the compiler defines them.
 Their `docs/reference/errors.md` and `docs/spec/errors.md` entries land with
