@@ -13,7 +13,11 @@ Rules, over every file git tracks:
              is provisioned on the server and never leaves it (DEP-03).
   key-file   No private key material ("BEGIN ... PRIVATE KEY"), and no path to
              a real key file under ~/.ssh other than an obvious placeholder
-             (<key>, your-key).
+             (<key>, your-key). In content/docs/, the generated mirror of the
+             toke docs, OpenSSH's own default file names (~/.ssh/id_ed25519)
+             are allowed: every machine has that path, so prose that uses it
+             as an example says nothing about this deploy. A key with a name
+             of its own is reported there as everywhere else (127.658).
   address    No IPv4 literal that could be infrastructure: anything outside
              loopback, the private ranges, 0.0.0.0, the RFC 5737 documentation
              ranges and the short list of well-known public examples below.
@@ -38,7 +42,10 @@ HOSTKEY_OFF = re.compile(
     r"StrictHostKeyChecking\s*=?\s*no\b|(?:User|Global)KnownHostsFile\s*=?\s*/dev/null",
     re.I)
 PRIVATE_KEY = re.compile(r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----")
-SSH_KEY_PATH = re.compile(r"\.ssh/([A-Za-z0-9_.<>-]+\.(?:pem|key))|\.ssh/(id_[a-z0-9]+)\b")
+SSH_KEY_PATH = re.compile(r"\.ssh/([A-Za-z0-9_.<>-]+\.(?:pem|key))|\.ssh/(id_[A-Za-z0-9_-]+)")
+DOCS_MIRROR = "content/docs/"                     # written by sync_docs_content.sh
+DEFAULT_KEY_NAMES = {"id_rsa", "id_dsa", "id_ecdsa", "id_ecdsa_sk", "id_ed25519",
+                     "id_ed25519_sk"}             # ssh-keygen's defaults
 PLACEHOLDER = re.compile(r"<|your|example|placeholder", re.I)
 IPV4 = re.compile(r"(?<![\d.])((?:\d{1,3}\.){3}\d{1,3})(/\d{1,2})?(?![\d.])")
 
@@ -110,6 +117,8 @@ def scan(root):
                 findings.append((rel, n, "key-file", "private key material"))
             for m in SSH_KEY_PATH.finditer(line):
                 name = m.group(1) or m.group(2)
+                if rel.startswith(DOCS_MIRROR) and name in DEFAULT_KEY_NAMES:
+                    continue
                 if not PLACEHOLDER.search(name):
                     findings.append((rel, n, "key-file", m.group(0)))
             for m in IPV4.finditer(line):
@@ -152,11 +161,27 @@ def selftest():
             "echo 2.8.0.1.5\n"
             "# see RFC 3986 \u00a76.2.2.2 and \u00a7 7.1.2.3\n")
         (r / "cidr-elsewhere.md").write_text("104.16.0.0/13\n")
+        # 127.658: a default key name is an example in the docs mirror only; a
+        # named key, key material or an address is still a finding there.
+        docs = r / "content" / "docs"
+        docs.mkdir(parents=True)
+        (docs / "example.md").write_text(
+            'So `fopen("~/.ssh/id_ed25519")` from native code fails as well.\n')
+        (docs / "named-pem.md").write_text("ssh -i ~/.ssh/prod-box.pem host\n")
+        (docs / "named-id.md").write_text("ssh -i ~/.ssh/id_ed25519_prod host\n")
+        (docs / "material.md").write_text("-----BEGIN OPENSSH PRIVATE KEY-----\n")
+        (docs / "address.md").write_text(f"ssh {planted_ip}\n")
+        (r / "content" / "own-page.md").write_text("ssh -i ~/.ssh/id_ed25519 host\n")
         subprocess.run(["git", "-C", str(r), "add", "-A"], check=True)
         got = {(f, rule) for f, _, rule, _ in scan(r)}
     want = {("deploy.sh", "host-key"), ("deploy.sh", "tls-key"),
             ("deploy.sh", "key-file"), ("deploy.sh", "address"),
-            ("k.txt", "key-file"), ("cidr-elsewhere.md", "address")}
+            ("k.txt", "key-file"), ("cidr-elsewhere.md", "address"),
+            ("content/docs/named-pem.md", "key-file"),
+            ("content/docs/named-id.md", "key-file"),
+            ("content/docs/material.md", "key-file"),
+            ("content/docs/address.md", "address"),
+            ("content/own-page.md", "key-file")}
     missing, extra = want - got, got - want
     for f, rule in sorted(missing):
         print(f"selftest: FAIL -- planted {rule} in {f} was not reported")
