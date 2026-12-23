@@ -261,7 +261,7 @@
 </div>
 
 <div class="explainer" style="max-width:860px;margin:1rem auto;padding-left:2rem;padding-right:2rem;border-left:2px solid #f0c04a;">
-  <p><strong>Where toke stands on tokens today, stated plainly.</strong> Under <em>one shared tokenizer</em> (cl100k_base on both sides), toke currently costs <strong>more</strong> tokens than equivalent Python, not fewer: <strong>1.34&times;</strong> [1.22, 1.48] over the 60 Gate-1 tasks (4,787 vs 3,565; N&nbsp;=&nbsp;60) and <strong>1.30&times;</strong> on four execution-verified sample pairs (344 vs 264; N&nbsp;=&nbsp;4). In bytes &mdash; the one lane with no tokenizer assumption &mdash; toke runs <strong>0.92&times;</strong> Python (693 vs 753, N&nbsp;=&nbsp;4). The defensible win is toke against itself: rewriting those 60 tasks into canonical v0.4 cut them from 6,347 to <strong>4,787</strong> cl100k tokens, a <strong>24.6%</strong> reduction under one tokenizer. Earlier site copy claiming &ldquo;40&ndash;75% fewer tokens&rdquo; or &ldquo;a 42% reduction vs Python&rdquo; measured the toke side with a toke-trained tokenizer and the Python side with cl100k &mdash; two different tokenizers &mdash; and is withdrawn. Every figure here is sourced from <code>docs/metrics-baseline.md</code>; the <a href="/roadmap" style="color:#f0c04a;">roadmap</a> says what is being measured next and why.</p>
+  <p><strong>Where toke stands on tokens today, stated plainly.</strong> Under <em>one shared tokenizer</em> (cl100k_base on both sides), toke currently costs <strong>more</strong> tokens than equivalent Python, not fewer: <strong>1.34&times;</strong> [1.22, 1.48] over the 60 Gate-1 tasks (4,787 vs 3,565; N&nbsp;=&nbsp;60) and <strong>1.28&times;</strong> on four execution-verified sample pairs (338 vs 264; N&nbsp;=&nbsp;4). In bytes &mdash; the one lane with no tokenizer assumption &mdash; toke runs <strong>0.92&times;</strong> Python (689 vs 753, N&nbsp;=&nbsp;4). The defensible win is toke against itself: rewriting those 60 tasks into canonical v0.4 cut them from 6,347 to <strong>4,787</strong> cl100k tokens, a <strong>24.6%</strong> reduction under one tokenizer. Earlier site copy claiming &ldquo;40&ndash;75% fewer tokens&rdquo; or &ldquo;a 42% reduction vs Python&rdquo; measured the toke side with a toke-trained tokenizer and the Python side with cl100k &mdash; two different tokenizers &mdash; and is withdrawn. Every figure here is sourced from <code>docs/metrics-baseline.md</code>; the <a href="/roadmap" style="color:#f0c04a;">roadmap</a> says what is being measured next and why.</p>
 </div>
 
 <div class="explainer" style="max-width:860px;margin:1rem auto;padding-left:2rem;padding-right:2rem;">
@@ -279,7 +279,7 @@
 <div class="features">
   <div class="feature-card">
     <h3>Compact in Bytes, Measured in Every Lane</h3>
-    <p>Over four execution-verified toke/Python pairs, toke is <strong>0.92&times;</strong> Python in raw bytes (693 vs 753) &mdash; the lane that assumes no tokenizer. Under cl100k_base on both sides it costs <strong>1.30&times;</strong> the tokens (344 vs 264), and <strong>1.34&times;</strong> [1.22, 1.48] over the 60 Gate-1 tasks. Rewriting those 60 tasks into canonical v0.4 cut them <strong>24.6%</strong> (6,347 &rarr; 4,787 cl100k tokens), which is the same-tokenizer win the language actually delivers. The old &ldquo;42% vs Python&rdquo; figure crossed two tokenizers and is withdrawn. <a href="/tokenizer" style="color:#f0c04a;">Try the live tokenizer &rarr;</a></p>
+    <p>Over four execution-verified toke/Python pairs, toke is <strong>0.92&times;</strong> Python in raw bytes (689 vs 753) &mdash; the lane that assumes no tokenizer. Under cl100k_base on both sides it costs <strong>1.28&times;</strong> the tokens (338 vs 264), and <strong>1.34&times;</strong> [1.22, 1.48] over the 60 Gate-1 tasks. Rewriting those 60 tasks into canonical v0.4 cut them <strong>24.6%</strong> (6,347 &rarr; 4,787 cl100k tokens), which is the same-tokenizer win the language actually delivers. The old &ldquo;42% vs Python&rdquo; figure crossed two tokenizers and is withdrawn. <a href="/tokenizer" style="color:#f0c04a;">Try the live tokenizer &rarr;</a></p>
   </div>
   <div class="feature-card">
     <h3>Designed for Correctness</h3>
@@ -480,7 +480,7 @@
       <div style="text-align:center;padding:1.5rem 2rem;background:#1f1a11;border:1px solid #2a2317;border-radius:8px;">
         <div style="font-size:2.5rem;font-weight:700;color:#f0c040;">0.92&times;</div>
         <div style="font-size:0.75rem;color:#9a9082;margin-top:0.3rem;">BYTES, toke vs PYTHON</div>
-        <div style="font-size:0.7rem;color:#6b6356;">raw UTF-8, no tokenizer &middot; 693 vs 753 &middot; N = 4 verified pairs</div>
+        <div style="font-size:0.7rem;color:#6b6356;">raw UTF-8, no tokenizer &middot; 689 vs 753 &middot; N = 4 verified pairs</div>
       </div>
     </div>
 
