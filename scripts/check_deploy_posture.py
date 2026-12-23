@@ -17,7 +17,8 @@ Rules, over every file git tracks:
              toke docs, OpenSSH's own default file names (~/.ssh/id_ed25519)
              are allowed: every machine has that path, so prose that uses it
              as an example says nothing about this deploy. A key with a name
-             of its own is reported there as everywhere else (127.658).
+             of its own (id_ed25519_prod, id_ed25519.prod, id_rsa@box) is
+             reported there as everywhere else (127.658).
   address    No IPv4 literal that could be infrastructure: anything outside
              loopback, the private ranges, 0.0.0.0, the RFC 5737 documentation
              ranges and the short list of well-known public examples below.
@@ -42,7 +43,8 @@ HOSTKEY_OFF = re.compile(
     r"StrictHostKeyChecking\s*=?\s*no\b|(?:User|Global)KnownHostsFile\s*=?\s*/dev/null",
     re.I)
 PRIVATE_KEY = re.compile(r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----")
-SSH_KEY_PATH = re.compile(r"\.ssh/([A-Za-z0-9_.<>-]+\.(?:pem|key))|\.ssh/(id_[A-Za-z0-9_-]+)")
+SSH_KEY_PATH = re.compile(r"\.ssh/([A-Za-z0-9_.<>-]+\.(?:pem|key))"
+                          r"|\.ssh/(id_[A-Za-z0-9_-]+)(?=([\w.@+%~:=#-]*))")
 DOCS_MIRROR = "content/docs/"                     # written by sync_docs_content.sh
 DEFAULT_KEY_NAMES = {"id_rsa", "id_dsa", "id_ecdsa", "id_ecdsa_sk", "id_ed25519",
                      "id_ed25519_sk"}             # ssh-keygen's defaults
@@ -117,10 +119,15 @@ def scan(root):
                 findings.append((rel, n, "key-file", "private key material"))
             for m in SSH_KEY_PATH.finditer(line):
                 name = m.group(1) or m.group(2)
-                if rel.startswith(DOCS_MIRROR) and name in DEFAULT_KEY_NAMES:
+                # What follows the name is part of the file name, so a default
+                # name with a suffix is a named key. A trailing full stop or
+                # colon is the sentence's; .pub is the default public half.
+                suffix = (m.group(3) or "").rstrip(".:")
+                if (rel.startswith(DOCS_MIRROR) and name in DEFAULT_KEY_NAMES
+                        and suffix in ("", ".pub")):
                     continue
                 if not PLACEHOLDER.search(name):
-                    findings.append((rel, n, "key-file", m.group(0)))
+                    findings.append((rel, n, "key-file", m.group(0) + suffix))
             for m in IPV4.finditer(line):
                 # A document section number such as "RFC 3986 §6.2.2.2" has
                 # the shape of an address; a section sign before it says it is
@@ -166,9 +173,14 @@ def selftest():
         docs = r / "content" / "docs"
         docs.mkdir(parents=True)
         (docs / "example.md").write_text(
-            'So `fopen("~/.ssh/id_ed25519")` from native code fails as well.\n')
+            'So `fopen("~/.ssh/id_ed25519")` from native code fails as well.\n'
+            "The key is ~/.ssh/id_ed25519.\n"
+            "Share ~/.ssh/id_ed25519.pub, never ~/.ssh/id_ed25519: it is private.\n")
         (docs / "named-pem.md").write_text("ssh -i ~/.ssh/prod-box.pem host\n")
         (docs / "named-id.md").write_text("ssh -i ~/.ssh/id_ed25519_prod host\n")
+        (docs / "named-dot.md").write_text("ssh -i ~/.ssh/id_ed25519.prod host\n")
+        (docs / "named-at.md").write_text("ssh -i ~/.ssh/id_ed25519@deploy host\n")
+        (docs / "named-pub.md").write_text("ssh -i ~/.ssh/id_rsa.pub.prod host\n")
         (docs / "material.md").write_text("-----BEGIN OPENSSH PRIVATE KEY-----\n")
         (docs / "address.md").write_text(f"ssh {planted_ip}\n")
         (r / "content" / "own-page.md").write_text("ssh -i ~/.ssh/id_ed25519 host\n")
@@ -179,6 +191,9 @@ def selftest():
             ("k.txt", "key-file"), ("cidr-elsewhere.md", "address"),
             ("content/docs/named-pem.md", "key-file"),
             ("content/docs/named-id.md", "key-file"),
+            ("content/docs/named-dot.md", "key-file"),
+            ("content/docs/named-at.md", "key-file"),
+            ("content/docs/named-pub.md", "key-file"),
             ("content/docs/material.md", "key-file"),
             ("content/docs/address.md", "address"),
             ("content/own-page.md", "key-file")}
