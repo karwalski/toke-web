@@ -283,7 +283,7 @@
   </div>
   <div class="feature-card">
     <h3>Designed for Correctness</h3>
-    <p>A backtrack-free grammar with bounded lookahead (up to 3 tokens), 14 keywords, and a 59-character set. No ambiguity, no implicit coercions, full static type checking, and structured diagnostics with stable codes, machine-parseable spans and a fix field. That is what makes a constrained-decoding mask cheap and gives a repair loop something to consume. It is also demonstrably not sufficient on its own: on the curated Gate 2 set the model reached 100% compile Pass@1 but only <strong>55.6%</strong> functional correctness, and across every program in the corpus the floor is 37.5% compile. <a href="/status" style="color:#f0c04a;">The numbers, with their caveats &rarr;</a></p>
+    <p>A backtrack-free grammar with bounded lookahead (up to 3 tokens), 14 keywords, and a 59-character set. No ambiguity, no implicit coercions, full static type checking, and structured diagnostics with stable codes, machine-parseable spans and a fix field. That is what makes a constrained-decoding mask cheap and gives a repair loop something to consume. It is also demonstrably not sufficient on its own: on the curated Gate 2 set the model reached 100% compile Pass@1 but only <strong>55.6%</strong> functional correctness (272/489; the 200-eval half may be corpus-derived, its provenance is unresolved; the Gate 2 PASS was withdrawn on 2026-11-15, owner decision D4, and Gate 2 has no standing verdict), and across every program in the corpus the floor is 37.5% compile. <a href="/status" style="color:#f0c04a;">The numbers, with their caveats &rarr;</a></p>
   </div>
   <div class="feature-card">
     <h3>Standard Library with C Runtime</h3>
@@ -362,7 +362,7 @@
       <span class="ms-status">Not passed</span><br>
       <span class="ms-date">2026-04-03</span>
     </div>
-    <div class="ms-body">Gate 1 <strong>not passed</strong> (decided 2026-09-22). A fine-tuned 7B reached <strong>58.8%</strong> Pass@1 on held-out tasks (588 of 1,000 generated) &mdash; below the &ge;60% criterion. The 12.5% token-reduction criterion stands as met. The 63.7% published until 2026-09-19 was 588/923: it dropped the solutions that failed to compile out of the denominator. <a href="/roadmap#gate-1" style="color:#f0c04a;">How the correction works &rarr;</a></div>
+    <div class="ms-body">Gate 1 <strong>not passed</strong> (decided 2026-09-22). A fine-tuned 7B reached <strong>58.8%</strong> Pass@1 on held-out tasks (588 of 1,000 generated) &mdash; below the &ge;60% criterion. Criterion 1, the token reduction (owner decision D3, 2026-11-15; the 12.5% was measured over N = 46,754 programs, the corpus the tokenizer was trained on): Recorded as met on 2026-04-03 at 12.5%, a tokenizer-vs-tokenizer figure: the 8K purpose-built toke BPE against cl100k_base on the same toke text. Withdrawn as a gate measure 2026-09-19 (TEMSpec §8.1). Against Python, the comparator named in the 2026-03-27 proposal, a reduction is not shown. The 63.7% published until 2026-09-19 was 588/923: it dropped the solutions that failed to compile out of the denominator. <a href="/roadmap#gate-1" style="color:#f0c04a;">How the correction works &rarr;</a></div>
   </div>
   <div class="ms-row ms-noverdict">
     <div class="ms-key">
