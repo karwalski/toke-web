@@ -194,7 +194,13 @@ f=tojson(s:$str):$str
 `fromjson` indents every element two columns per level of nesting; it returns
 `$toolarge`, never a truncated document, when the YAML would exceed 1 MiB + 64
 bytes per input byte or 256 MiB, whichever is smaller, or a value is nested
-more than 256 levels deep (127.577; `docs/stdlib/yaml.md`).
+more than 256 levels deep (127.577; `docs/stdlib/yaml.md`).  `enc` writes a
+string by the same rule, and also quotes text that would not be safe inside a
+flow collection (127.703).  Every string and key reads back as itself: escapes
+are decoded, and text a YAML reader would take for something else is
+double-quoted (127.640).  One exception: a mapping key written in more than
+1,024 characters reads back only in `std.yaml`, because YAML does not allow one
+there (127.706).
 
 ### std.i18n
 
@@ -511,9 +517,11 @@ Module style only (`i=fmt:std.fmt;`). Every function returns a fresh string; `fm
 ```text
 f=exec(cmd:$str):$str
 f=spawn(argv:@$str):$handle!$processerr
-f=wait(h:$handle):i32
+f=wait(h:$handle):i32!$waiterr
 f=kill(h:$handle):bool
 ```
+
+`process.wait`'s `$ok` is the child's exit status, 0..255; `$waiterr` is `$signaled:i32` (the signal that ended the child), `$badhandle:$str` or `$io:$str` (127.596). `process.exitcode` is withdrawn.
 
 ### std.crypto
 
@@ -581,6 +589,11 @@ f=sse.emitdata(ctx:$ssectx;data:$str):void!$sseerr
 f=sse.close(ctx:$ssectx):void
 f=sse.keepalive(ctx:$ssectx;interval:u64):void
 ```
+
+`sse.emit` returns `$sseerr`, and writes nothing, when `id` or `event` holds a
+CR, LF or NUL; `data` is sent as one `data:` line per CR LF, LF or CR separated
+line; `retry` is written as the whole `u64` (127.684, 127.685;
+`docs/stdlib/sse.md`).
 
 ### std.tls
 
@@ -1229,17 +1242,16 @@ Not listed: 4 further `"gen":"abi"` exports of `stdlib/net.tki`, whose types are
 
 ```text
 t=$ocrerr
+t=$ocropts
 t=$ocrrun
 f=engine():$str
 f=isavailable():bool
 f=languages():$str
-f=runs(a:@(byte)):@(ocrrun)!ocrerr
-f=runsfile(a:$str):@(ocrrun)!ocrerr
-f=runsraw(a:@(byte);b:i64;c:i64;d:i64):@(ocrrun)!ocrerr
-f=setfast(a:bool):void
-f=setlanguages(a:$str):bool
-f=text(a:@(byte)):$str!$ocrerr
-f=textfile(a:$str):$str!$ocrerr
+f=runs(a:@(byte);b:$ocropts):@(ocrrun)!ocrerr
+f=runsfile(a:$str;b:$ocropts):@(ocrrun)!ocrerr
+f=runsraw(a:@(byte);b:i64;c:i64;d:i64;e:$ocropts):@(ocrrun)!ocrerr
+f=text(a:@(byte);b:$ocropts):$str!$ocrerr
+f=textfile(a:$str;b:$ocropts):$str!$ocrerr
 ```
 
 ### std.option (generated)
@@ -1282,11 +1294,12 @@ f=runs(a:$pdfdoc;b:i64):@(textrun)!pdferr
 ```text
 t=$handle
 t=$processerr
+t=$waiterr
 f=stderr(a:$handle):$str!$processerr
 f=stdout(a:$handle):$str!$processerr
 ```
 
-Not listed: 12 further `"gen":"abi"` exports of `stdlib/process.tki`, whose types are ABI placeholders (only the arity is declared).
+Not listed: 11 further `"gen":"abi"` exports of `stdlib/process.tki`, whose types are ABI placeholders (only the arity is declared).
 
 ### std.queue (generated)
 
