@@ -9,4 +9,15 @@
 #
 # A full 40-character sha on ooke main. To move it: change the line below,
 # `make build`, review the rendered /docs diff, and commit.
-7ac24720cc3f672194a9301cc4f6b6c10cc3fc5d
+#
+# TEMPORARY, story 127.659 (2026-12-23): the sha below is NOT on ooke main. It is
+# the head of ooke branch fix/127.599-process-wait-result (94f945a4). The old pin,
+# ooke v3.0.0 (7ac24720), no longer compiles against current toke: E4031 in
+# store.tk:159/160/273 (str.eq on a str!$err) and repair.tk:36/47 (process.wait
+# now returns i32!$waiterr). ooke main (3095dfed) still fails on process.wait;
+# 127.599 is the fix. The /docs pages this commit renders are byte-identical to
+# the ones 7ac24720 rendered (checked 2026-12-23 against toke fddf326b).
+# When 127.599 merges into ooke main, move this pin to the merged main sha.
+# Until that commit is pushed to karwalski/ooke, the GitHub workflow cannot
+# check it out, so the CI ooke jobs fail.
+94f945a4805667ce98f373736e36097768c72f73

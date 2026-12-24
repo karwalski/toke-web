@@ -250,7 +250,7 @@
       <tr>
         <td>toke vs Python, cross-language density</td>
         <td>cl100k_base on both sides; toke as <code>tkc&nbsp;--min</code></td>
-        <td><strong>1.30&times;</strong> (toke 344, Python 264)</td>
+        <td><strong>1.28&times;</strong> (toke 338, Python 264)</td>
         <td>4 execution-verified sample pairs</td>
       </tr>
       <tr>
@@ -262,7 +262,7 @@
       <tr>
         <td>toke vs Python, bytes</td>
         <td>raw UTF-8, no tokenizer assumption</td>
-        <td><strong>0.92&times;</strong> (toke 693, Python 753)</td>
+        <td><strong>0.92&times;</strong> (toke 689, Python 753)</td>
         <td>4 sample pairs</td>
       </tr>
       <tr class="win">
