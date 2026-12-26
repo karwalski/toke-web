@@ -306,9 +306,9 @@ TKC_STDLIB_DIR="${TOKE_ROOT}/src/stdlib" "${TKC}" --emit-deps main.tk >"${DEPS_R
 #      their vendored dependencies by relative path ("../../stdlib/vendor/...")
 #      and so only compile if the layout around them matches.
 #   2. `..` segments collapsed. The vendor entries arrive spelled through the
-#      stdlib directory (src/stdlib/../../stdlib/vendor/tomlc99/toml.c);
+#      stdlib directory (src/stdlib/../../stdlib/vendor/tomlc17/tomlc17.c);
 #      rsync --files-from will not accept that, so it is normalised to
-#      stdlib/vendor/tomlc99/toml.c.
+#      stdlib/vendor/tomlc17/tomlc17.c.
 #
 # Nothing else is filtered, added, or reordered: the manifest is authoritative
 # and a deploy that disagrees with it is the bug this story removes.
@@ -386,12 +386,11 @@ set -euo pipefail
 # already landed (2026-11-15). rsync's REMOTE:~/website expands it remotely.
 cd ${DEPLOY_DIR}
 # -x ir / -x c: clang would otherwise treat the .c files after main.ll as IR.
-# -iquote toke/src/stdlib so the sources find their own headers; -I tomlc99 for
-# the one vendored source in the list. Link flags come from --emit-deps, which
+# -iquote toke/src/stdlib so the sources find their own headers; each
+# vendored source finds its header beside it (127.743). Link flags come from --emit-deps, which
 # is why -lssl/-lcrypto/-lz appear without this script knowing what needs them.
 clang-15 -std=c99 -D_GNU_SOURCE -O1 \
   -iquote toke/src/stdlib \
-  -I toke/stdlib/vendor/tomlc99 \
   -Wno-pedantic -DTK_HAVE_OPENSSL \
   -x ir main.ll -x c ${REMOTE_SRCS} \
   -o "${STAGED_BIN}" ${REMOTE_LFLAGS}
