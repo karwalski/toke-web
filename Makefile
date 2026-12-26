@@ -5,9 +5,7 @@ TOKE_REPO ?= $(HOME)/tk/toke
 TOKE_STDLIB = $(TOKE_REPO)/src/stdlib
 BIN = ./website
 
-TOKE_VENDOR = $(TOKE_REPO)/stdlib/vendor
 CFLAGS = -std=c99 -D_GNU_SOURCE -O1 -iquote $(TOKE_STDLIB) \
-  -I$(TOKE_VENDOR)/tomlc99 \
   -Wno-pedantic -DTK_HAVE_OPENSSL
 UNAME = $(shell uname -s)
 ifeq ($(UNAME), Darwin)
