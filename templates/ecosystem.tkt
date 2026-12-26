@@ -158,7 +158,7 @@ cd toke && make</code></pre>
 
 <div class="ecosystem-note">
   <h3>The <em>*oke</em> naming convention</h3>
-  <p>Every tool in the toke ecosystem uses a single consonant prefix followed by <code>oke</code>. Four characters, always pronounceable. The alphabetical ordering maps roughly to abstraction depth — <code>zoke</code> at the hardware layer, <code>aoke</code> at the human experience layer — giving the stack a built-in mnemonic.</p>
+  <p>Every tool in the toke ecosystem uses a single letter followed by <code>oke</code>. Four characters, always pronounceable. The alphabetical ordering maps roughly to abstraction depth — <code>zoke</code> at the hardware layer, <code>aoke</code> at the human experience layer — giving the stack a built-in mnemonic.</p>
 </div>
 
 <!-- ═══════════════════════════════════════════════════════════════ -->
@@ -194,8 +194,8 @@ cd toke && make</code></pre>
     </div>
     <div class="layer-connector"></div>
     <div class="layer layer-mid">
-      <div class="layer-name">woke</div>
-      <div class="layer-desc">Governance — principles, licensing, values charter</div>
+      <div class="layer-name">soke &nbsp; woke</div>
+      <div class="layer-desc">All layers — stewardship and assurance, principles charter</div>
     </div>
     <div class="layer-connector"></div>
     <div class="layer layer-bottom">
@@ -209,7 +209,7 @@ cd toke && make</code></pre>
   <h3 class="ns-table-heading">All 26 letters</h3>
 
   <div class="ns-group">
-    <h4 class="ns-group-label"><span class="ns-badge ns-assigned">Assigned</span> 7 names in active use</h4>
+    <h4 class="ns-group-label"><span class="ns-badge ns-assigned">Assigned</span> 8 names in use or committed for development</h4>
     <table class="ns-table">
       <thead>
         <tr><th>Name</th><th>Role</th><th>Traditional equivalent</th></tr>
@@ -219,15 +219,16 @@ cd toke && make</code></pre>
         <tr><td><code class="ns-highlight">loke</code></td><td>Intelligence layer</td><td>LangChain, vector DB, RAG pipeline</td></tr>
         <tr><td><code>moke</code></td><td>Demo application</td><td>Reference app, integration tests</td></tr>
         <tr><td><code class="ns-highlight">ooke</code></td><td>Web framework and SSG</td><td>Next.js, Django, Rails</td></tr>
+        <tr><td><code>soke</code></td><td>Stewardship and assurance: the agentic guardian of toke, its dependencies, its obligations and its purpose. Planned, not built</td><td>Dependabot, OSS-Fuzz, OpenSSF Scorecard</td></tr>
         <tr><td><code class="ns-core">toke</code></td><td>Core programming language</td><td>Rust, Go, TypeScript</td></tr>
-        <tr><td><code>woke</code></td><td>Principles charter</td><td>OSS governance, Apache/CNCF</td></tr>
+        <tr><td><code>woke</code></td><td>Principles charter: <a href="/charter">read the draft</a>, not adopted</td><td>OSS governance, Apache/CNCF</td></tr>
         <tr><td><code>zoke</code></td><td>Fundamental compute physics</td><td>Hardware, drivers, ISA, FPGA</td></tr>
       </tbody>
     </table>
   </div>
 
   <div class="ns-group">
-    <h4 class="ns-group-label"><span class="ns-badge ns-reserved">Reserved</span> 12 names held for future use</h4>
+    <h4 class="ns-group-label"><span class="ns-badge ns-reserved">Reserved</span> 11 names held for future use</h4>
     <table class="ns-table">
       <thead>
         <tr><th>Name</th><th>Proposed role</th><th>Traditional equivalent</th></tr>
@@ -241,10 +242,9 @@ cd toke && make</code></pre>
         <tr><td><code>noke</code></td><td>Networking / node layer</td><td>HTTP, service mesh, nginx</td></tr>
         <tr><td><code>qoke</code></td><td>Queue / message layer</td><td>RabbitMQ, Kafka, SQS</td></tr>
         <tr><td><code>roke</code></td><td>Caching / ephemeral storage</td><td>Redis, Memcached, CDN edge</td></tr>
-        <tr><td><code>soke</code></td><td>Auth / governance / permissions</td><td>OAuth, RBAC, JWT</td></tr>
         <tr><td><code>voke</code></td><td>Virtualisation / containers</td><td>Docker, Wasm, VM isolation</td></tr>
         <tr><td><code>xoke</code></td><td>Extensions / plugin system</td><td>LSP, WASI, kernel modules</td></tr>
-        <tr><td><code>yoke</code></td><td>Binding / orchestration</td><td>Kubernetes, Terraform, systemd</td></tr>
+        <tr><td><code>yoke</code></td><td>Binding / orchestration: would coordinate agents for any purpose. Not planned</td><td>LangGraph, CrewAI</td></tr>
       </tbody>
     </table>
   </div>
@@ -256,9 +256,9 @@ cd toke && make</code></pre>
         <tr><th>Name</th><th>Notes</th></tr>
       </thead>
       <tbody>
-        <tr><td><code>eoke</code></td><td>Clean. Could suit events or streaming.</td></tr>
-        <tr><td><code>foke</code></td><td>Clean. Sounds like "folk" — could suit community features.</td></tr>
-        <tr><td><code>uoke</code></td><td>Clean. Could suit utilities or stdlib.</td></tr>
+        <tr><td><code>eoke</code></td><td>Awkward double-vowel opening. Could suit events or streaming.</td></tr>
+        <tr><td><code>foke</code></td><td>Not clean: a vulgar slang sense. Sounds like "folk". Could suit community features.</td></tr>
+        <tr><td><code>uoke</code></td><td>Can be read aloud as "woke". Could suit utilities or stdlib.</td></tr>
       </tbody>
     </table>
   </div>

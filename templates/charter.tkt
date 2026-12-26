@@ -1,0 +1,66 @@
+{! layout("base") !}
+{! block("title") !}Draft charter — toke{! end !}
+{! block("content") !}
+
+<!-- The commitments are copied word for word from CHARTER.md in the woke
+     repository (commit 2d221e4, 2026-12-26). Change them there first. -->
+<style>
+.ch { max-width: 760px; margin: 0 auto; padding: 2.5rem 2rem 4rem; }
+.ch h1 { font-size: 2.2rem; font-weight: 700; letter-spacing: -0.03em; color: var(--text); margin-bottom: 0.6rem; }
+.ch h2 { font-size: 1.1rem; color: var(--text); margin: 2rem 0 0.4rem; }
+.ch h2 .id { color: var(--gold); margin-right: 0.4rem; }
+.ch p { color: var(--muted); font-size: 0.95rem; line-height: 1.7; margin: 0 0 0.9rem; }
+.ch p strong { color: var(--text); }
+.ch a { color: var(--gold); }
+.ch .draft { border: 1px solid var(--gold); border-radius: 8px; padding: 1.1rem 1.3rem 0.3rem; margin: 1.5rem 0 2rem; }
+@media (max-width: 640px) { .ch { padding-left: 1rem; padding-right: 1rem; } }
+</style>
+
+<div class="ch">
+<h1>The toke charter</h1>
+<p>What the toke projects are for, and what they promise. In the <a href="/ecosystem"><code>*oke</code> family</a> its name is <code>woke</code>.</p>
+
+<div class="draft">
+<p><strong>Draft, not adopted.</strong> 2026-12-26. None of this is in force yet. Only the project owner can adopt it, and the text may change first.</p>
+<p><strong>The project does not meet all of it today.</strong> A review found at least one known gap in every commitment. The list of gaps is not published yet.</p>
+</div>
+
+<p>toke is a programming language for code written by large language models (LLMs). This charter covers the public repositories of toke and its related projects, such as ooke and loke, and what they release. "The project" means its owner and any person or tool acting for it.</p>
+
+<h2 id="w1"><span class="id">W1</span>Purpose</h2>
+<p>toke will be developed as a language adapted to how LLMs write, check and repair code. The aim is a lower total cost for each correct program, counting tokens (the pieces of text LLMs read and write), failed attempts and repair. It will be called an aim, not a result, until a published test shows it. Each change to the language will record how it serves this aim, or what reason came first.</p>
+
+<h2 id="w2"><span class="id">W2</span>Honest claims</h2>
+<p>Every published performance figure will state what was compared, how it was measured, the sample size and the date, and point to its source. A token comparison between languages will use the same tokenizer, the tool that counts tokens, on both sides. A claim found to be wrong, withdrawn or without evidence will be corrected or removed within 30 days.</p>
+
+<h2 id="w3"><span class="id">W3</span>Fair tests</h2>
+<p>Before a deciding test, the project will publish the question, comparison, sample, pass mark and what a failure will change. A plan altered once results are known is a new test, and the first result still stands. Failures will be published as openly as successes, and acted on as planned unless a dated decision says why not. Each result will say what outsiders can repeat, and what is withheld and why.</p>
+
+<h2 id="w4"><span class="id">W4</span>Free to use, build and fork</h2>
+<p>The full source of every software release will be public, under a licence approved by the Open Source Initiative. Building and using it will need no payment, project account or hosted service. Anyone may change, share or continue it without the project. A released version will keep its licence.</p>
+
+<h2 id="w5"><span class="id">W5</span>Open about models and data</h2>
+<p>For each model, tokenizer and dataset it publishes, the project will state its sources, any AI systems whose output it contains, its licence and what is not released. It will call a model open source only if it meets the Open Source AI Definition 1.0.</p>
+
+<h2 id="w6"><span class="id">W6</span>Privacy</h2>
+<p>The project's tools and websites will not send a user's code, prompts or usage data to anyone without saying so first and getting agreement. loke, which sits between users and outside AI models, will check prompts on the user's own device, refuse to send them if no check completes, and say what its checks can miss.</p>
+
+<h2 id="w7"><span class="id">W7</span>AI use disclosed</h2>
+<p>Each repository will say on its front page how AI helped to make it. Commits made with AI will name it. AI output will not be called human work. Each release will name the person who answers for it.</p>
+
+<h2 id="w8"><span class="id">W8</span>Same rules for everyone</h2>
+<p>Contribution rules will apply equally to the owner, AI agents and outsiders. A rule the project is found not to follow will be enforced or withdrawn within 30 days. A recorded decision will be followed until a dated decision replaces it. While one person makes the final decisions, the project will say so. A rejected contribution will get a reason.</p>
+
+<h2 id="w9"><span class="id">W9</span>Safety of users' programs</h2>
+<p>A compiled toke program will not use files, the network or other programs through toke's library without permission, apart from published exceptions. Confirmed bugs that silently give wrong results will be listed publicly. Release notes will name those still open, and breaking changes with how to adapt. Security problems, including in library code built into users' programs, can be reported privately and may stay private until fixed.</p>
+
+<h2 id="w10"><span class="id">W10</span>Care for upstream</h2>
+<p>The project will list the outside code it ships, with versions, and include the licence notices in every release. Within 30 days of learning that upstream has abandoned such code, it will publish a dated plan to replace or maintain it. It will follow each upstream project's rules, and will not ask for work toke could reasonably do itself.</p>
+
+<h2 id="w11"><span class="id">W11</span>Changing this charter</h2>
+<p>Only the owner may adopt or change it. A proposed change to it or its tests will be public for at least 30 days, with its reason and effect. Past versions will stay public. Anyone may report a breach in a public issue, and the owner's answer will be public. Listing a breach as known does not excuse it. Tools such as soke, the project's planned checker, may question it but not change it.</p>
+
+<h2>Comments</h2>
+<p>To comment on the draft, open an issue on the <a href="https://github.com/karwalski/toke/issues">toke repository</a>. How decisions are made today is in the <a href="https://github.com/karwalski/toke/blob/main/docs/governance.md">governance draft</a>.</p>
+</div>
+{! end !}
