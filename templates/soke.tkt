@@ -1,0 +1,101 @@
+{! layout("base") !}
+{! block("title") !}soke — toke ecosystem{! end !}
+{! block("content") !}
+
+<!-- Text drafted by soke, 2026-12-30. The short version is docs/about/soke.md in the toke repository. -->
+<style>
+.sk { max-width: 860px; margin: 0 auto; padding: 0 2rem 4rem; }
+.sk h2 { font-size: 1.25rem; color: var(--text); margin: 2.4rem 0 0.6rem; }
+.sk p, .sk li { color: var(--muted); font-size: 0.95rem; line-height: 1.7; }
+.sk p { margin: 0 0 0.9rem; }
+.sk ul, .sk ol { margin: 0 0 1rem; padding-left: 1.3rem; }
+.sk strong { color: var(--text); }
+.sk a { color: var(--gold); }
+.sk .status { border: 1px solid var(--gold); border-radius: 8px; padding: 1.1rem 1.3rem 0.3rem; margin: 1.5rem 0 2rem; }
+.sk .wide { overflow-x: auto; }
+.sk table { width: 100%; border-collapse: collapse; margin: 0 0 1rem; font-size: 0.88rem; }
+.sk th, .sk td { text-align: left; vertical-align: top; padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--hairline); color: var(--muted); line-height: 1.55; }
+.sk th { color: var(--text); }
+.sk th, .sk td { overflow-wrap: normal; word-break: normal; }
+.sk table { min-width: 34rem; }
+@media (max-width: 640px) { .sk { padding-left: 1rem; padding-right: 1rem; } }
+</style>
+
+<div class="page-hero">
+  <h1>soke</h1>
+  <p class="tagline">Watches over toke: the components it is built from, toke itself, its obligations and its purpose.</p>
+  <div class="hero-actions">
+    <a href="/docs/about/soke/" class="btn btn-outline">Short version</a>
+    <a href="/ecosystem" class="btn btn-secondary">&larr; Ecosystem</a>
+  </div>
+</div>
+
+<div class="sk">
+
+<div class="status">
+<p><strong>In development, 2026-12-30.</strong> The first tools are built and tested. Nothing runs on a schedule, and <strong>nothing has been posted to any project</strong>.</p>
+<p>The repository is private for now, so nobody outside can check what this page says yet. Almost all of soke was written by AI agents and directed by the owner. A second agent checked most of it. A person has not reviewed most of it.</p>
+</div>
+
+<h2>Purpose</h2>
+<p>toke rests on other people's work: compilers, libraries, tools and services. soke exists so that toke stays safe and honest about that, and gives something useful back. It finds problems, proves them and prepares fixes.</p>
+<p><strong>soke advises and prepares. The owner decides.</strong></p>
+
+<h2>What it watches</h2>
+<ol>
+<li><strong>The foundations.</strong> Every component toke is built with, links to or ships.</li>
+<li><strong>toke itself.</strong> Code, issues, vulnerabilities, releases and documentation.</li>
+<li><strong>Obligations.</strong> Licences, contributor sign-off, provider terms and governance rules.</li>
+<li><strong>Purpose.</strong> Whether toke still matches what it says it stands for. This has not started: it waits for the <a href="/charter">charter</a>, which is a draft.</li>
+</ol>
+
+<h2>Three ways of working</h2>
+<div class="wide"><table>
+<thead><tr><th></th><th>What</th><th>Who sends it</th></tr></thead>
+<tbody>
+<tr><td><strong>Fully automated</strong></td><td>Watching, collecting, searching, testing and drafting</td><td>Nobody. It stays inside soke. Marked posts on toke's own repositories may come later</td></tr>
+<tr><td><strong>Human reviewed</strong></td><td>Test cases, comments and patches prepared with AI</td><td>The owner, one at a time, with AI use disclosed</td></tr>
+<tr><td><strong>Human written</strong></td><td>First contact with a project, security reports, pull request descriptions, and whatever else that project reserves for people</td><td>The owner</td></tr>
+</tbody></table></div>
+<p>Each project's own rules come first. Where a project declines AI-assisted work, soke sends nothing. Where no AI rule was found, the owner asks first. Where nobody has read the rules yet, there is no contact.</p>
+
+<h2>Phases</h2>
+<p>Work moves on when a test is passed, not on a date.</p>
+<div class="wide"><table>
+<thead><tr><th>Phase</th><th>What changes</th><th>Passed when</th></tr></thead>
+<tbody>
+<tr><td>0. Foundations</td><td>A sandbox for running other people's code</td><td><strong>Passed 2026-12-26</strong></td></tr>
+<tr><td><strong>1. Map and master (now)</strong></td><td>Record every component, and learn the tools toke relies on</td><td>Every shipped component has a full record, and soke does well on bugs whose fixes are hidden from it</td></tr>
+<tr><td>2. Shadow</td><td>Work on live issues in private</td><td>At least 80% of 50 findings are judged correct</td></tr>
+<tr><td>3. First contributions</td><td>One pull request at a time, sent by the owner</td><td>Three merged, and a maintainer says the work is useful</td></tr>
+<tr><td>4. Hosted</td><td>Finding and testing run unattended. The owner still sends everything outside toke</td><td>30 days without an unapproved post, an exposed credential or a budget breach</td></tr>
+<tr><td>5. History</td><td>Rerun old closed issues, and report only real regressions</td><td>No end point</td></tr>
+<tr><td>6. By invitation</td><td>Automatic posts only on a project that agreed in writing, within its limits</td><td>The project can stop it at any time</td></tr>
+</tbody></table></div>
+
+<h2>Limits</h2>
+<ul>
+<li>It does not merge, release, change settings, give legal advice or accept terms.</li>
+<li>Text from other projects is treated as data, never as instructions. Their code runs only in throwaway virtual machines with no network.</li>
+<li>A finding needs proof that runs, not agreement between agents.</li>
+<li>Suspected security problems go to the owner and then to the project's private route, never to a public page.</li>
+<li>Two rejected contributions in a row pause all posting.</li>
+<li>It never claims that no flaws are left. toke must stay fully maintainable with soke switched off.</li>
+</ul>
+<p>Several of these are rules that agents are told to follow, not yet limits that a program enforces. The program that will check every post is not built, which is one reason nothing is posted.</p>
+
+<h2>What toke depends on</h2>
+<p>soke lists 87 components, used by toke and its 13 related repositories (2026-12-26). 39 of the components can reach people who run toke programs or install toke. No component has a complete record yet.</p>
+<ul>
+<li><strong>Code generation:</strong> LLVM, Clang and the linkers.</li>
+<li><strong>Libraries:</strong> OpenSSL, SQLite, zlib, and small libraries whose source toke ships.</li>
+<li><strong>Systems:</strong> the C libraries and operating systems toke runs on.</li>
+<li><strong>Build and release:</strong> compilers, test tools, GitHub Actions, signing and Homebrew.</li>
+</ul>
+<p>Naming a project here does not mean that it endorses soke or has agreed to anything.</p>
+
+<h2>If you maintain one of these projects</h2>
+<p>To say no to contributions from soke, or to report a mistake it made, open an issue on the <a href="https://github.com/karwalski/toke/issues">toke repository</a>. You do not need to give a reason.</p>
+
+</div>
+{! end !}

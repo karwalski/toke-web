@@ -4,6 +4,7 @@ gen_llms.py — generate /llms.txt from the canonical facts block (story 132.2).
 
 Source:   ~/tk/toke/docs/about/canonical.json   (override with TOKE_DOCS)
 Target:   sites/tokelang.dev/llms.txt           (served at /llms.txt by main.tk)
+          templates/base.tkt                    (the JSON-LD softwareVersion only)
 
 llms.txt is the file an agent reads to learn what toke is. It must therefore be
 useful rather than promotional: what the language is, what it is not, the facts
@@ -22,6 +23,7 @@ Usage:
 
 import json
 import os
+import re
 import sys
 import textwrap
 from pathlib import Path
@@ -30,6 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DOCS = Path(os.environ.get("TOKE_DOCS", os.path.expanduser("~/tk/toke/docs")))
 CANON = DOCS / "about" / "canonical.json"
 TARGET = ROOT / "sites" / "tokelang.dev" / "llms.txt"
+BASE = ROOT / "templates" / "base.tkt"
 
 WIDTH = 88
 
@@ -192,23 +195,45 @@ def render(canon):
     return "\n".join(out) + "\n"
 
 
+def with_version(template, canon):
+    """base.tkt with the released version in its JSON-LD (story 132.169): typed by
+    hand, it still said 3.1.0 after 3.2.0 was released."""
+    version = canon["compiler"]["version"].split()[-1]
+    if not re.fullmatch(r"\d+\.\d+\.\d+", version):
+        sys.exit("gen_llms: no version in canonical.json compiler.version: %r" % version)
+    text, n = re.subn(r'("softwareVersion": ")[^"]*"', r'\g<1>%s"' % version, template)
+    if n != 1:
+        sys.exit("gen_llms: expected one softwareVersion in %s, found %d" % (BASE, n))
+    return text
+
+
 def main():
     if not CANON.exists():
         print("gen_llms: canonical.json not found at %s" % CANON, file=sys.stderr)
         print("          set TOKE_DOCS to the toke repo's docs/ directory", file=sys.stderr)
         return 2
-    text = render(json.loads(CANON.read_text()))
+    canon = json.loads(CANON.read_text())
+    text = render(canon)
+    base = BASE.read_text()
+    base_new = with_version(base, canon)
     if "--check" in sys.argv:
         current = TARGET.read_text() if TARGET.exists() else ""
         if current != text:
             print("STALE: %s does not match %s" % (TARGET, CANON), file=sys.stderr)
             print("       run: python3 scripts/gen_llms.py", file=sys.stderr)
             return 1
-        print("llms.txt is current against %s" % CANON)
+        if base != base_new:
+            print("STALE: softwareVersion in %s does not match %s" % (BASE, CANON), file=sys.stderr)
+            print("       run: python3 scripts/gen_llms.py", file=sys.stderr)
+            return 1
+        print("llms.txt and the JSON-LD version are current against %s" % CANON)
         return 0
     TARGET.parent.mkdir(parents=True, exist_ok=True)
     TARGET.write_text(text)
     print("wrote %s (%d bytes)" % (TARGET, len(text)))
+    if base != base_new:
+        BASE.write_text(base_new)
+        print("wrote %s (softwareVersion)" % BASE)
     return 0
 
 
