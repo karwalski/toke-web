@@ -3,7 +3,7 @@
 {! block("content") !}
 
 <h1>Standard Library Reference</h1>
-<p>The toke standard library provides <!--fact:stdlib_modules-->67<!--/fact--> modules covering HTTP, data, AI, cryptography, media, and more. A selection is below; the <a href="/docs/stdlib/index">standard library index</a> lists every module. All modules are imported with <code>i=alias:std.module;</code> syntax.</p>
+<p>The toke standard library provides <!--fact:stdlib_modules-->66<!--/fact--> modules covering HTTP, data, AI, cryptography, media, and more. A selection is below; the <a href="/docs/stdlib/index">standard library index</a> lists every module. All modules are imported with <code>i=alias:std.module;</code> syntax.</p>
 
 <h2>Core</h2>
 <div class="ref-grid">
