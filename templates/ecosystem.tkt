@@ -50,6 +50,15 @@
     </div>
   </div>
 
+  <div class="oke-card">
+    <div class="oke-badge">stewardship</div>
+    <h2><a href="/soke">soke</a></h2>
+    <p>Watches over toke: its dependencies, its code, its obligations and its purpose. It finds problems, proves them and prepares fixes; the owner decides. In development: nothing has been posted to any project, and the repository is not public yet.</p>
+    <div class="oke-links">
+      <a href="/soke">Project page</a>
+    </div>
+  </div>
+
   <div class="oke-card oke-reserved">
     <div class="oke-badge">human experience</div>
     <h2>aoke</h2>
@@ -219,7 +228,7 @@ cd toke && make</code></pre>
         <tr><td><code class="ns-highlight">loke</code></td><td>Intelligence layer</td><td>LangChain, vector DB, RAG pipeline</td></tr>
         <tr><td><code>moke</code></td><td>Demo application</td><td>Reference app, integration tests</td></tr>
         <tr><td><code class="ns-highlight">ooke</code></td><td>Web framework and SSG</td><td>Next.js, Django, Rails</td></tr>
-        <tr><td><code>soke</code></td><td>Stewardship and assurance: the agentic guardian of toke, its dependencies, its obligations and its purpose. Planned, not built</td><td>Dependabot, OSS-Fuzz, OpenSSF Scorecard</td></tr>
+        <tr><td><code>soke</code></td><td>Stewardship and assurance: the agentic guardian of toke, its dependencies, its obligations and its purpose. <a href="/soke">In development</a>, not public yet</td><td>Dependabot, OSS-Fuzz, OpenSSF Scorecard</td></tr>
         <tr><td><code class="ns-core">toke</code></td><td>Core programming language</td><td>Rust, Go, TypeScript</td></tr>
         <tr><td><code>woke</code></td><td>Principles charter: <a href="/charter">read the draft</a>, not adopted</td><td>OSS governance, Apache/CNCF</td></tr>
         <tr><td><code>zoke</code></td><td>Fundamental compute physics</td><td>Hardware, drivers, ISA, FPGA</td></tr>
