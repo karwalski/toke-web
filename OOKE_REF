@@ -13,4 +13,7 @@
 # Moved from v3.0.0 (7ac24720) to ooke main 41c67da5 on 2026-12-24 (127.659,
 # 127.678): v3.0.0 does not compile against a toke with std error unions
 # (127.319) and process.wait's i32!$waiterr (127.596).
-41c67da53e6527bec16bff8c236e1772138a129f
+# Moved to ooke main bafa93d3 on 2026-12-30 (127.696): toke main c173c858 refuses
+# the re-raised std errors of 41c67da5 (E4076), so that ooke no longer builds.
+#
+bafa93d31abfb70d166cf530379a10eb514caeb3
